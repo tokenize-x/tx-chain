@@ -179,9 +179,12 @@ func (k Keeper) applyCommissionAndBurnRate(
 		if err != nil {
 			return err
 		}
-		commissionCoin := sdk.NewCoins(sdk.NewCoin(def.Denom, commissionAmount))
-		if err := k.bankKeeper.SendCoins(ctx, sender, adminAddr, commissionCoin); err != nil {
-			return err
+		// Skip the commission for a module account admin, so restricted tokens never reach module accounts.
+		if !constant.IsModuleAdminGuardActive(ctx.ChainID(), ctx.BlockHeight()) || !k.bankKeeper.BlockedAddr(adminAddr) {
+			commissionCoin := sdk.NewCoins(sdk.NewCoin(def.Denom, commissionAmount))
+			if err := k.bankKeeper.SendCoins(ctx, sender, adminAddr, commissionCoin); err != nil {
+				return err
+			}
 		}
 	}
 
