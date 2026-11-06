@@ -7,8 +7,8 @@ package constant
 var ModuleAdminGuardHeights = map[ChainID]int64{
 	// Mainnet activation: block 94_150_000 (~2026-11-16 09:40 UTC at 0.7046 s/block).
 	ChainIDMain: 94_150_000,
-	// Testnet activation: block 110_790_000 (~2026-11-09 09:44 UTC at 0.6801 s/block).
-	ChainIDTest: 110_790_000,
+	// Testnet activation: block 111_176_000 (~2026-11-12 09:55 UTC at 0.6779 s/block).
+	ChainIDTest: 111_176_000,
 	// znet and the integration tests run as devnet.
 	ChainIDDev: 0,
 }
