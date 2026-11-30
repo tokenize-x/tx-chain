@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"fmt"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/cosmos/cosmos-sdk/codec/address"
@@ -23,7 +24,15 @@ func readTestData(t *testing.T) (listed, paramsJSON []byte) {
 	return listed, paramsJSON
 }
 
-func TestEmbeddedConfigDisabled(t *testing.T) {
+// TestEmbeddedConfig checks the embedded configuration: either disabled, or the
+// mainnet release configuration built from the approved mainnet-wallets.json.
+func TestEmbeddedConfig(t *testing.T) {
+	p, err := parseParams(paramsFile)
+	require.NoError(t, err)
+	if p.Enabled {
+		checkEmbeddedRelease(t)
+		return
+	}
 	ac := address.NewBech32Codec("devcore")
 	for _, test := range []bool{false, true} {
 		cfg, p, err := parseConfig(listedFile, paramsFile, ac, nil, test)
@@ -35,6 +44,41 @@ func TestEmbeddedConfigDisabled(t *testing.T) {
 	require.Nil(t, New(nil, nil, ac, nil, nil))
 }
 
+// checkEmbeddedRelease checks that the enabled embedded configuration passes the
+// release rules, matches mainnet-wallets.json exactly and is not wired on other chains.
+func checkEmbeddedRelease(t *testing.T) {
+	t.Helper()
+	var manifest struct {
+		ChainID         string   `json:"chainId"`
+		RecoveryAddress string   `json:"recoveryAddress"`
+		FeePayerAddress string   `json:"feePayerAddress"`
+		Wallets         []string `json:"wallets"`
+	}
+	input, err := os.ReadFile("mainnet-wallets.json")
+	require.NoError(t, err)
+	require.NoError(t, decodeParams(input, &manifest))
+	require.Equal(t, strings.Join(manifest.Wallets, "\n")+"\n", string(listedFile))
+
+	ac := address.NewBech32Codec("core")
+	cfg, _, err := parseConfig(listedFile, paramsFile, ac, nil, false)
+	require.NoError(t, err)
+	require.Equal(t, manifest.ChainID, cfg.chainID)
+	recovery, err := ac.StringToBytes(manifest.RecoveryAddress)
+	require.NoError(t, err)
+	payer, err := ac.StringToBytes(manifest.FeePayerAddress)
+	require.NoError(t, err)
+	require.Len(t, cfg.recoveries, len(manifest.Wallets))
+	for _, wallet := range manifest.Wallets {
+		addr, err := ac.StringToBytes(wallet)
+		require.NoError(t, err)
+		require.True(t, cfg.isRecovery(addr, recovery), wallet)
+	}
+	require.Len(t, cfg.feePayers, 1)
+	require.True(t, cfg.isFeePayer(payer))
+
+	require.Nil(t, MustConfig(testChainID, address.NewBech32Codec("devcore"), nil, nil))
+}
+
 func TestDisabledConfigCarriesNoData(t *testing.T) {
 	ac := address.NewBech32Codec("devcore")
 	listed, paramsJSON := readTestData(t)
@@ -42,7 +86,7 @@ func TestDisabledConfigCarriesNoData(t *testing.T) {
 	require.NotEqual(t, paramsJSON, disabled)
 	_, _, err := parseConfig(listedFile, disabled, ac, nil, true)
 	require.ErrorContains(t, err, "sets fields")
-	_, _, err = parseConfig(listed, paramsFile, ac, nil, true)
+	_, _, err = parseConfig(listed, []byte(`{"enabled": false}`), ac, nil, true)
 	require.ErrorContains(t, err, "has entries")
 	_, _, err = parseConfig(listedFile, []byte(`{"enabled": false, "listCount": 0, "feePayers": []}`), ac, nil, true)
 	require.ErrorContains(t, err, "sets fields")
