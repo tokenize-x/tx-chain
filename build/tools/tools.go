@@ -90,32 +90,32 @@ var Tools = []tools.Tool{
 	// Check compatibility with wasmd before upgrading: https://github.com/CosmWasm/wasmd
 	tools.BinaryTool{
 		Name:    LibWASM,
-		Version: "v2.3.5",
+		Version: "v2.3.7",
 		Sources: tools.Sources{
 			tools.TargetPlatformLinuxAMD64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvm_muslc.x86_64.a",
-				Hash: "sha256:3b769d0e6a95724f71c7555c33b91270a207b7119ce7750c69b7de28b247ba14",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvm_muslc.x86_64.a",
+				Hash: "sha256:085ee20e04800ea3ef2a0bdf63f88698be052459fad51ec6f5758dab2c796bde",
 				Binaries: map[string]string{
 					"lib/libwasmvm_muslc.x86_64.a": "libwasmvm_muslc.x86_64.a",
 				},
 			},
 			tools.TargetPlatformLinuxARM64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvm_muslc.aarch64.a",
-				Hash: "sha256:cb3039a354dd0afce06b55e76e62ec6ce6b4528c6811eb617894763dd61119f9",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvm_muslc.aarch64.a",
+				Hash: "sha256:177f1b69951a4defc78a6f369d040da7e06f40621dfe1c0f95051bf75619f536",
 				Binaries: map[string]string{
 					"lib/libwasmvm_muslc.aarch64.a": "libwasmvm_muslc.aarch64.a",
 				},
 			},
 			tools.TargetPlatformDarwinAMD64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvmstatic_darwin.a",
-				Hash: "sha256:3696f3b214f729ec7eda112bea7d21dab447ca5d897472871ded222c582ad687",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvmstatic_darwin.a",
+				Hash: "sha256:99d28868b288552a1115ea0f21c3c23f6bc7ea0428172962373e1ae3a4f2861b",
 				Binaries: map[string]string{
 					"lib/libwasmvmstatic_darwin.a": "libwasmvmstatic_darwin.a",
 				},
 			},
 			tools.TargetPlatformDarwinARM64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvmstatic_darwin.a",
-				Hash: "sha256:3696f3b214f729ec7eda112bea7d21dab447ca5d897472871ded222c582ad687",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvmstatic_darwin.a",
+				Hash: "sha256:99d28868b288552a1115ea0f21c3c23f6bc7ea0428172962373e1ae3a4f2861b",
 				Binaries: map[string]string{
 					"lib/libwasmvmstatic_darwin.a": "libwasmvmstatic_darwin.a",
 				},
@@ -126,18 +126,18 @@ var Tools = []tools.Tool{
 	// https://github.com/CosmWasm/wasmvm/releases
 	tools.BinaryTool{
 		Name:    LibWASMGlibc,
-		Version: "v2.3.5",
+		Version: "v2.3.7",
 		Sources: tools.Sources{
 			tools.TargetPlatformLinuxAMD64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvm.x86_64.so",
-				Hash: "sha256:b60e260934d163a4d64be51e1dc93cd6647a632d850899a4d8f07f8f89da7957",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvm.x86_64.so",
+				Hash: "sha256:359d90f8f3bc06793f634566b8c0f784b4ce50e1bf6a2f66dd0388dc6ba4f59f",
 				Binaries: map[string]string{
 					"lib/libwasmvm.x86_64.so": "libwasmvm.x86_64.so",
 				},
 			},
 			tools.TargetPlatformLinuxARM64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvm.aarch64.so",
-				Hash: "sha256:9d812d0801753c4aff17c2fc5dfd476e738c9aaa04f64517027b88c43f4c134b",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvm.aarch64.so",
+				Hash: "sha256:a6547c0a2ab27fb06bc6ade14a561bea62a46cd7fb6bc26f69cf6906ff2c5b29",
 				Binaries: map[string]string{
 					"lib/libwasmvm.aarch64.so": "libwasmvm.aarch64.so",
 				},
