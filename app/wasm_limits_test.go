@@ -18,7 +18,7 @@ import (
 func TestLibwasmvmVersion(t *testing.T) {
 	version, err := wasmvm.LibwasmvmVersion()
 	require.NoError(t, err)
-	require.Equal(t, "2.3.5", version)
+	require.Equal(t, "2.3.7", version)
 }
 
 // TestWasmMaxFunctionLocals ensures stored code is validated against the raised per-function locals limit.

@@ -1,0 +1,4 @@
+# Merged with the tx-crust typos config.
+# The recovery lock list holds bech32 addresses, which typos reads as misspelled words.
+[files]
+extend-exclude = ["app/recoverylock/listed.txt"]

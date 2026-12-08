@@ -23,8 +23,8 @@ const (
 	Osmosis tools.Name = "osmosis"
 	// Hermes is an Inter-Blockchain Communication (IBC) relayer.
 	Hermes tools.Name = "hermes"
-	// TXdV700 is the version of txd used for testing chain upgrades.
-	TXdV700 tools.Name = "txd-v7.0.0"
+	// TXdV800 is the version of txd used for testing chain upgrades.
+	TXdV800 tools.Name = "txd-v8.0.0"
 	// Buf is a tool for working with Protocol Buffers.
 	Buf tools.Name = "buf"
 	// Protoc is the Protocol Buffers compiler.
@@ -90,32 +90,32 @@ var Tools = []tools.Tool{
 	// Check compatibility with wasmd before upgrading: https://github.com/CosmWasm/wasmd
 	tools.BinaryTool{
 		Name:    LibWASM,
-		Version: "v2.3.5",
+		Version: "v2.3.7",
 		Sources: tools.Sources{
 			tools.TargetPlatformLinuxAMD64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvm_muslc.x86_64.a",
-				Hash: "sha256:3b769d0e6a95724f71c7555c33b91270a207b7119ce7750c69b7de28b247ba14",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvm_muslc.x86_64.a",
+				Hash: "sha256:085ee20e04800ea3ef2a0bdf63f88698be052459fad51ec6f5758dab2c796bde",
 				Binaries: map[string]string{
 					"lib/libwasmvm_muslc.x86_64.a": "libwasmvm_muslc.x86_64.a",
 				},
 			},
 			tools.TargetPlatformLinuxARM64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvm_muslc.aarch64.a",
-				Hash: "sha256:cb3039a354dd0afce06b55e76e62ec6ce6b4528c6811eb617894763dd61119f9",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvm_muslc.aarch64.a",
+				Hash: "sha256:177f1b69951a4defc78a6f369d040da7e06f40621dfe1c0f95051bf75619f536",
 				Binaries: map[string]string{
 					"lib/libwasmvm_muslc.aarch64.a": "libwasmvm_muslc.aarch64.a",
 				},
 			},
 			tools.TargetPlatformDarwinAMD64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvmstatic_darwin.a",
-				Hash: "sha256:3696f3b214f729ec7eda112bea7d21dab447ca5d897472871ded222c582ad687",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvmstatic_darwin.a",
+				Hash: "sha256:99d28868b288552a1115ea0f21c3c23f6bc7ea0428172962373e1ae3a4f2861b",
 				Binaries: map[string]string{
 					"lib/libwasmvmstatic_darwin.a": "libwasmvmstatic_darwin.a",
 				},
 			},
 			tools.TargetPlatformDarwinARM64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvmstatic_darwin.a",
-				Hash: "sha256:3696f3b214f729ec7eda112bea7d21dab447ca5d897472871ded222c582ad687",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvmstatic_darwin.a",
+				Hash: "sha256:99d28868b288552a1115ea0f21c3c23f6bc7ea0428172962373e1ae3a4f2861b",
 				Binaries: map[string]string{
 					"lib/libwasmvmstatic_darwin.a": "libwasmvmstatic_darwin.a",
 				},
@@ -126,18 +126,18 @@ var Tools = []tools.Tool{
 	// https://github.com/CosmWasm/wasmvm/releases
 	tools.BinaryTool{
 		Name:    LibWASMGlibc,
-		Version: "v2.3.5",
+		Version: "v2.3.7",
 		Sources: tools.Sources{
 			tools.TargetPlatformLinuxAMD64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvm.x86_64.so",
-				Hash: "sha256:b60e260934d163a4d64be51e1dc93cd6647a632d850899a4d8f07f8f89da7957",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvm.x86_64.so",
+				Hash: "sha256:359d90f8f3bc06793f634566b8c0f784b4ce50e1bf6a2f66dd0388dc6ba4f59f",
 				Binaries: map[string]string{
 					"lib/libwasmvm.x86_64.so": "libwasmvm.x86_64.so",
 				},
 			},
 			tools.TargetPlatformLinuxARM64InDocker: {
-				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.5/libwasmvm.aarch64.so",
-				Hash: "sha256:9d812d0801753c4aff17c2fc5dfd476e738c9aaa04f64517027b88c43f4c134b",
+				URL:  "https://github.com/CosmWasm/wasmvm/releases/download/v2.3.7/libwasmvm.aarch64.so",
+				Hash: "sha256:a6547c0a2ab27fb06bc6ade14a561bea62a46cd7fb6bc26f69cf6906ff2c5b29",
 				Binaries: map[string]string{
 					"lib/libwasmvm.aarch64.so": "libwasmvm.aarch64.so",
 				},
@@ -244,49 +244,49 @@ var Tools = []tools.Tool{
 
 	// https://github.com/CoreumFoundation/coreum/releases
 	tools.BinaryTool{
-		Name:    TXdV700,
-		Version: "v7.0.0",
+		Name:    TXdV800,
+		Version: "v8.0.0",
 		Sources: tools.Sources{
 			tools.TargetPlatformLinuxAMD64InDocker: {
-				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v7.0.0/txd-linux-amd64",
-				Hash: "sha256:c337c5a9a106a2073955569e207b055760e5eaeb8de9d3335a086973e66ecc22",
+				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v8.0.0/txd-linux-amd64",
+				Hash: "sha256:b748704865e219e193441418d43f8c826ef5935c7bdee66c147ddd9e3cfe6c7a",
 				Binaries: map[string]string{
-					"bin/txd-v7.0.0": "txd-linux-amd64",
+					"bin/txd-v8.0.0": "txd-linux-amd64",
 				},
 			},
 			tools.TargetPlatformLinuxARM64InDocker: {
-				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v7.0.0/txd-linux-arm64",
-				Hash: "sha256:f27d5cf73ed305ec21fd80a3cdd68e3e44f5b339ce42dcbfef1685da85bbb812",
+				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v8.0.0/txd-linux-arm64",
+				Hash: "sha256:4f0150b29f40b80dba9d5f1a83fe6770dd1486db4b58d42d7ce7ac493ae29f4a",
 				Binaries: map[string]string{
-					"bin/txd-v7.0.0": "txd-linux-arm64",
+					"bin/txd-v8.0.0": "txd-linux-arm64",
 				},
 			},
 			tools.TargetPlatformLinuxAMD64: {
-				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v7.0.0/txd-linux-amd64",
-				Hash: "sha256:c337c5a9a106a2073955569e207b055760e5eaeb8de9d3335a086973e66ecc22",
+				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v8.0.0/txd-linux-amd64",
+				Hash: "sha256:b748704865e219e193441418d43f8c826ef5935c7bdee66c147ddd9e3cfe6c7a",
 				Binaries: map[string]string{
-					"bin/txd-v7.0.0": "txd-linux-amd64",
+					"bin/txd-v8.0.0": "txd-linux-amd64",
 				},
 			},
 			tools.TargetPlatformLinuxARM64: {
-				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v7.0.0/txd-linux-arm64",
-				Hash: "sha256:f27d5cf73ed305ec21fd80a3cdd68e3e44f5b339ce42dcbfef1685da85bbb812",
+				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v8.0.0/txd-linux-arm64",
+				Hash: "sha256:4f0150b29f40b80dba9d5f1a83fe6770dd1486db4b58d42d7ce7ac493ae29f4a",
 				Binaries: map[string]string{
-					"bin/txd-v7.0.0": "txd-linux-arm64",
+					"bin/txd-v8.0.0": "txd-linux-arm64",
 				},
 			},
 			tools.TargetPlatformDarwinAMD64: {
-				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v7.0.0/txd-darwin-amd64",
-				Hash: "sha256:d01f33b1b35698c1b053c4caf859181ac47c3695a93255a46d6e237be7eaae58",
+				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v8.0.0/txd-darwin-amd64",
+				Hash: "sha256:c9d1219f1e314a243b64868e204f9a74f4b2bac1160d60e97dbe1499cdcbb821",
 				Binaries: map[string]string{
-					"bin/txd-v7.0.0": "txd-darwin-amd64",
+					"bin/txd-v8.0.0": "txd-darwin-amd64",
 				},
 			},
 			tools.TargetPlatformDarwinARM64: {
-				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v7.0.0/txd-darwin-arm64",
-				Hash: "sha256:a006fe41529a1cf4eaa1087d1a15d07197dadaa140fa2f0266807a3180cea58b",
+				URL:  "https://github.com/tokenize-x/tx-chain/releases/download/v8.0.0/txd-darwin-arm64",
+				Hash: "sha256:b78bf3f071878e9d693cf2b57faeb528dc3b9b97885238bb0ccb752b11471448",
 				Binaries: map[string]string{
-					"bin/txd-v7.0.0": "txd-darwin-arm64",
+					"bin/txd-v8.0.0": "txd-darwin-arm64",
 				},
 			},
 		},

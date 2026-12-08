@@ -21,6 +21,7 @@ import (
 	banktypes "github.com/cosmos/cosmos-sdk/x/bank/types"
 	govtypes "github.com/cosmos/cosmos-sdk/x/gov/types"
 
+	"github.com/tokenize-x/tx-chain/v8/pkg/config/constant"
 	"github.com/tokenize-x/tx-chain/v8/x/asset/ft/types"
 	"github.com/tokenize-x/tx-chain/v8/x/wasm"
 	cwasmtypes "github.com/tokenize-x/tx-chain/v8/x/wasm/types"
@@ -833,6 +834,12 @@ func (k Keeper) TransferAdmin(ctx sdk.Context, sender, addr sdk.AccAddress, deno
 
 	if !def.IsAdmin(sender) {
 		return sdkerrors.Wrap(cosmoserrors.ErrUnauthorized, "only admin can transfer administration of an account")
+	}
+
+	// The commission is paid to the admin through the raw bank keeper, so a module account admin
+	// would receive restricted tokens that module logic (e.g. fee distribution) cannot move.
+	if constant.IsModuleAdminGuardActive(ctx.ChainID(), ctx.BlockHeight()) && k.bankKeeper.BlockedAddr(addr) {
+		return sdkerrors.Wrapf(cosmoserrors.ErrUnauthorized, "%s is not allowed to be the admin", addr)
 	}
 
 	previousAdmin := def.Admin
